@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import axios from "axios";
 import api from "../utils/axios";
 
 const ProductDetails = () => {
@@ -10,22 +9,13 @@ const ProductDetails = () => {
 
     const fetchProductDetails = async () => {
         try {
-            const res = await axios.get(`https://dummyjson.com/products/${productId}`)
+            const res = await api.get(`/products/${productId}`)
             console.log(res)
             setProduct(res.data)
         } catch (error) {
             console.error(error)
         } finally {
             setLoading(false)
-        }
-    }
-
-    const getUserData = async () => {
-        try {
-            const res = await api.get('/auth/me')
-            console.log(res)
-        } catch (error) {
-            console.error(error)
         }
     }
 
@@ -41,7 +31,6 @@ const ProductDetails = () => {
                     <h2 className="text-xl font-semibold">{product.title}</h2>
                     <p>{product.description}</p>
                     <p className="font-bold text-2xl">{product.price}$</p>
-                    <button onClick={getUserData}>Get User Data</button>
                 </div>
             </div>
         )

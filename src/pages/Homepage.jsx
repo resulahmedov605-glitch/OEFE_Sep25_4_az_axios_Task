@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import axios from 'axios'
 import ProductCard from '../components/homepage/ProductCard'
 import UserCard from '../components/homepage/UserCard'
 import CommentCard from '../components/homepage/CommentCard'
@@ -11,10 +12,9 @@ const Homepage = () => {
 
     const fetchItems = async () => {
         try {
-            const res = await fetch(`https://dummyjson.com/${activeTab}`)
-            const data = await res.json()
-            console.log(data)
-            setItems(data[activeTab])
+            const res = await axios.get(`https://dummyjson.com/${activeTab}`)
+            console.log(res.data)
+            setItems(res.data[activeTab])
         } catch (error) {
             console.error(error)
         }

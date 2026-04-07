@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from "react-router"
 import { useAuthStore } from "../../stores/authStore"
 import { useThemeStore } from "../../stores/themeStore"
 import { Sun, Moon } from "lucide-react"
+import api from "../../utils/axios"
 
 const Navbar = () => {
     const navigate = useNavigate()
@@ -11,6 +12,17 @@ const Navbar = () => {
     const handleLogout = () => {
         clearTokens()
         navigate('/login')
+    }
+
+    const getUserData = async () => {
+        try {
+            const res = await api.get('/auth/me')
+            console.log(res)
+
+        } catch (error) {
+            console.error(error)
+
+        }
     }
 
     return (
@@ -24,6 +36,7 @@ const Navbar = () => {
                 </button>
             </div>
 
+            <button className="bg-blue-600 text-white px-3 py-2" onClick={getUserData}>Get User Data</button>
             <NavLink className="bg-green-700 text-white px-3 py-2" to="/login">Login</NavLink>
             <button className="bg-red-800 text-white px-3 py-2" onClick={handleLogout}>Log out</button>
         </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import axios from 'axios'
 import { useAuthStore } from '../stores/authStore'
 import { useNavigate } from 'react-router'
 
@@ -16,18 +17,14 @@ const Login = () => {
 
     const login = async () => {
         try {
-            const res = await fetch("https://dummyjson.com/auth/login", {
-                method: "POST",
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    username: 'emilys',
-                    password: 'emilyspass',
-                    expiresInMins: 1, // optional, defaults to 60
-                }),
+            const res = await axios.post("https://dummyjson.com/auth/login", {
+                username: 'emilys',
+                password: 'emilyspass',
+                expiresInMins: 1,
             })
 
-            if (res.ok) {
-                const data = await res.json()
+            if (res.status === 200) {
+                const data = res.data
                 console.log(data)
                 setAccessToken(data.accessToken)
                 setRefreshToken(data.refreshToken)
